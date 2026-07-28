@@ -1,0 +1,42 @@
+/* ---------- style.css ---------- */
+:root{
+--bg:#0f1720;
+--card:#0b1220;
+--muted:#9aa6b2;
+--accent:#ff7a59;
+--accent-2:#3ddc97;
+--ok:#16a34a;
+--danger:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#07101a 0%, #081621 100%);color:#e6eef6}
+.container{max-width:980px;margin:36px auto;padding:20px}
+.hero{display:flex;gap:22px;align-items:center;margin-bottom:28px}
+.hero-left{flex:0 0 160px}
+.logo{width:160px;height:160px;border-radius:12px;object-fit:cover;box-shadow:0 8px 30px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.04)}
+.hero-right h1{margin:0;font-size:28px}
+.lead{color:var(--muted);margin-top:6px}
+.features{margin:12px 0;padding-left:18px;color:var(--muted)}
+
+
+.uploader{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+.filebox{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:10px;cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+.filebox input[type=file]{display:none}
+.filebox .btn{color:var(--accent);font-weight:600}
+.primary{background:linear-gradient(90deg,var(--accent) 0%, #ff9a78 100%);border:none;padding:10px 14px;color:#08101a;border-radius:10px;margin-left:12px;cursor:pointer;font-weight:700}
+.result{margin-top:18px}
+.result-card{display:flex;gap:18px;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.preview{width:220px;height:220px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+.tag{display:inline-block;padding:6px 10px;border-radius:8px;font-weight:700}
+.tag.ok{background:rgba(61,220,151,0.12);color:var(--accent-2)}
+.tag.danger{background:rgba(239,68,68,0.12);color:var(--danger)}
+.notes{margin-top:12px;color:var(--muted)}
+.footer{margin-top:18px;color:var(--muted);text-align:center}
+
+
+@media(max-width:720px){
+.hero{flex-direction:column;align-items:flex-start}
+.logo{width:120px;height:120px}
+.preview{width:160px;height:160px}
+}
+/* ------------------------------ */

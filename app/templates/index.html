@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetic Retinopathy — Retina Screening</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+<header class="hero">
+<div class="hero-left">
+<img class="logo" src="/mnt/data/test.png.png" alt="retina-sample" onerror="this.style.display='none'">
+</div>
+<div class="hero-right">
+<h1>Diabetic Retinopathy</h1>
+<p class="lead">Non-invasive early screening for elevated blood sugar using retinal images. Quick, simple and privacy-friendly.</p>
+<ul class="features">
+<li>Lightweight model (MobileNetV2)</li>
+<li>Fast inference — runs locally</li>
+<li>Secure: images processed locally</li>
+</ul>
+</div>
+</header>
+
+
+<section class="uploader">
+<form method="POST" enctype="multipart/form-data">
+<label class="filebox">
+<input type="file" name="image" accept="image/*" required>
+<span class="btn">Choose Image</span>
+</label>
+<button class="primary" type="submit">Predict</button>
+</form>
+
+
+{% if prediction %}
+<div class="result">
+<div class="result-card">
+<h2>Prediction</h2>
+<p class="tag {{ 'danger' if prediction=='Possible High Sugar Level' else 'ok' }}">{{ prediction }}</p>
+<img src="/static/uploaded.png" alt="uploaded-image" class="preview">
+</div>
+</div>
+{% endif %}
+
+
+<div class="notes">
+<strong>Note:</strong> This is a screening tool only. Not a medical diagnosis.
+</div>
+</section>
+
+
+<footer class="footer">
+<small>Developed for college project — EyeSugarDetect. Model: MobileNetV2. Dataset: public retinal images.</small>
+</footer>
+</main>
+
+
+</body>
+</html>
